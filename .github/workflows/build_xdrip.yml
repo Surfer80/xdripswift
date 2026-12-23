@@ -26,7 +26,7 @@ jobs:
   # Checks for existence of alive branch. If non-existent creates it
   check_alive_and_permissions:
     needs: validate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Check alive branch and permissions
     permissions:
       contents: write
@@ -87,7 +87,7 @@ jobs:
   # Performs keepalive to avoid stale fork
   check_latest_from_upstream:
     needs: [validate, check_alive_and_permissions]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Check upstream and keep alive
     outputs: 
       NEW_COMMITS: ${{ steps.sync.outputs.has_new_commits }}
